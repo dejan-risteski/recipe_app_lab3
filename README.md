@@ -1,28 +1,26 @@
-# recipe_app
+## Laboratoriska vezba 3: Firebase, omileni i notifikacii
 
-Flutter aplikacija za prikaz na recepti, napravena so API od [TheMealDB](https://www.themealdb.com/api.php). Laboratoriska vezba 2.
+### Dodadeni funkcionalnosti
+- **Omileni recepti:** srce na sekoja kartica; omilenite se cuvaat vo Cloud Firestore (kolekcija `favorites`) i imaat poseben ekran
+- **Firebase:** proektot e povrzan preku FlutterFire (`firebase_core`, `cloud_firestore`)
+- **Notifikacii:**
+  - lokalna dnevna notifikacija so izbor na vreme (`flutter_local_notifications`)
+  - Firebase Cloud Messaging push preku tema `daily_recipe` (`firebase_messaging`)
+  - klik na notifikacija otvora random recept
 
-## Funkcionalnosti
+### Screenshots
+![Omileni na kartickite](screenshots/favorites_hearts.png)
+![Ekran so omileni](screenshots/favorites_screen.png)
+![Meni za notifikacii](screenshots/notification_sheet.png)
+![Izbor na vreme](screenshots/time_picker.png)
+![Lokalna notifikacija](screenshots/local_notification.png)
+![Firebase push](screenshots/firebase_push.png)
+![Firestore](screenshots/firestore.png)
 
-- **Kategorii:** lista od kartički so ime, slika i kratok opis, so prebaruvanje
-- **Jadenja po kategorija:** grid so slika i ime, so prebaruvanje na jadenja vo izbranata kategorija
-- **Detalen recept:** slika, ime, sostojki so merki, instrukcii i YouTube link (ako postoi)
-- **Random recept:** kopče vo AppBar koe prikazuva sluchaen recept so site detali
-
-## Screenshots
-
-### Kategorii
-![Kategorii](screenshots/categories.png)
-
-### Prebaruvanje na kategorii
-![Prebaruvanje na kategorii](screenshots/categories_search.png)
-
-### Jadenja po kategorija
-![Jadenja](screenshots/meals.png)
-
-### Detalen recept
-![Detalen recept](screenshots/details.png)
-
-### Random recept
-![Random recept](screenshots/random.png)
-
+### Nova struktura
+```
+lib/
+├── services/    favorites_service.dart, notification_service.dart
+├── screens/     favorites_screen.dart
+└── widgets/     notification_sheet.dart
+```

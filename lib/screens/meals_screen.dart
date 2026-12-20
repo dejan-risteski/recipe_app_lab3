@@ -7,6 +7,8 @@ import '../services/api_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/search_field.dart';
 import 'meal_detail_screen.dart';
+import '../services/favorites_service.dart';
+import 'favorites_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
@@ -21,10 +23,18 @@ class _MealsScreenState extends State<MealsScreen> {
   late Future<List<Meal>> _future;
   Timer? _debounce;
 
+  final _favs = FavoritesService();
+  StreamSubscription<List<Meal>>? _favSub;
+  Set<String> _favIds = {};
+
   @override
   void initState() {
     super.initState();
     _future = _api.fetchMealsByCategory(widget.category);
+    _favSub = _favs.favoritesStream().listen(
+      (list) => setState(() => _favIds = list.map((m) => m.id).toSet()),
+      onError: (_) {},
+    );
   }
 
   void _onSearch(String value) {
@@ -42,6 +52,7 @@ class _MealsScreenState extends State<MealsScreen> {
   @override
   void dispose() {
     _debounce?.cancel();
+    _favSub?.cancel();
     super.dispose();
   }
 
@@ -52,13 +63,11 @@ class _MealsScreenState extends State<MealsScreen> {
         title: Text(widget.category),
         actions: [
           IconButton(
-            tooltip: 'Random recept',
-            icon: const Icon(Icons.casino),
+            tooltip: 'Omileni',
+            icon: const Icon(Icons.favorite),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => const MealDetailScreen(random: true),
-              ),
+              MaterialPageRoute(builder: (_) => const FavoritesScreen()),
             ),
           ),
         ],
@@ -96,6 +105,11 @@ class _MealsScreenState extends State<MealsScreen> {
                       MaterialPageRoute(
                         builder: (_) => MealDetailScreen(mealId: meals[i].id),
                       ),
+                    ),
+                    isFavorite: _favIds.contains(meals[i].id),
+                    onFavoriteTap: () => _favs.toggle(
+                      meals[i],
+                      isFavorite: _favIds.contains(meals[i].id),
                     ),
                   ),
                 );

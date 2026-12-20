@@ -6,6 +6,8 @@ import '../widgets/category_card.dart';
 import '../widgets/search_field.dart';
 import 'meals_screen.dart';
 import 'meal_detail_screen.dart';
+import 'favorites_screen.dart';
+import '../widgets/notification_sheet.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -32,14 +34,17 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         title: const Text('Kategorii'),
         actions: [
           IconButton(
-            tooltip: 'Random recept',
-            icon: const Icon(Icons.casino),
+            tooltip: 'Omileni',
+            icon: const Icon(Icons.favorite),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => const MealDetailScreen(random: true),
-              ),
+              MaterialPageRoute(builder: (_) => const FavoritesScreen()),
             ),
+          ),
+          IconButton(
+            tooltip: 'Notifikacii',
+            icon: const Icon(Icons.notifications),
+            onPressed: () => showNotificationSheet(context),
           ),
         ],
       ),
